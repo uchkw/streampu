@@ -63,7 +63,11 @@ if(NOT SPU_OVERRIDE_VERSION)
     get_git_head_revision(GIT_REFSPEC GIT_SHA1)
     git_describe(GIT_VERSION "--tags" "--abbrev=7")
 else()
-    set(GIT_VERSION ${SPU_OVERRIDE_VERSION})
+	set(GIT_VERSION ${SPU_OVERRIDE_VERSION})
+endif()
+
+if(NOT GIT_VERSION)
+	set(GIT_VERSION "0.0.0-0-NOTFOUND")
 endif()
 
 string(REGEX REPLACE "^v"             ""    SPU_VERSION_FULL  ${GIT_VERSION})
